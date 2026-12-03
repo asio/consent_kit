@@ -1,0 +1,80 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rake
+  - rubocop-rspec
+
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  Exclude:
+    - 'pkg/**/*'
+    - 'tmp/**/*'
+    - 'vendor/**/*'
+
+# No mandatory top-level doc comments.
+Style/Documentation:
+  Enabled: false
+
+# Service's memoization cache lives inside its Data.define block, the
+# only class body a Data value has.
+Lint/ConstantDefinitionInBlock:
+  AllowedMethods: ['enums', 'define']
+
+# Data value objects take one keyword per attribute by design.
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+# Multi-line hashes align their values in a table.
+Layout/HashAlignment:
+  EnforcedColonStyle: table
+  EnforcedHashRocketStyle: table
+
+# `r` is the Roda route/request block convention; `a`/`b` for comparators.
+# The rest is RuboCop's default list.
+Naming/MethodParameterName:
+  AllowedNames: [as, at, by, cc, db, id, if, in, io, ip, of, on, os, pp, to, r, a, b]
+
+# Flat spec/ layout, one file per source file.
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+# plugin_spec is an integration spec over the mounted Roda app, there is
+# no single class to name.
+RSpec/DescribeClass:
+  Exclude:
+    - 'spec/plugin_spec.rb'
+
+# audit_logger_spec mirrors audit_logger.rb, which holds two small classes.
+RSpec/MultipleDescribes:
+  Exclude:
+    - 'spec/audit_logger_spec.rb'
+
+# Dev dependencies live in the gemspec by design.
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# `format('%03d_%s', ...)` and friends read fine unannotated.
+Style/FormatStringToken:
+  MaxUnannotatedPlaceholdersAllowed: 3
+
+# Plugin wiring + cookie parsing run a little longer than the defaults.
+Metrics/MethodLength:
+  Max: 20
+Metrics/AbcSize:
+  Max: 25
+Metrics/ClassLength:
+  Max: 150
+Metrics/ModuleLength:
+  Max: 150
+Metrics/CyclomaticComplexity:
+  Max: 8
+
+# Integration specs assert whole rendered pages and header sets — long,
+# multi-expect examples are the point.
+RSpec/ExampleLength:
+  Max: 15
+  CountAsOne:
+    - array
+    - heredoc
+RSpec/MultipleExpectations:
+  Max: 8

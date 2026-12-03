@@ -1,0 +1,46 @@
+# Turoyo / Suryoyo / Surayt (ISO 639-3 'tru') — modern Central Neo-Aramaic
+# of Tur Abdin (Midyat region, southeast Turkey) and its large diaspora
+# (notably Södertälje, Sweden). Rendered in West Syriac (Sertō) script,
+# Unicode block U+0700–U+074F (RTL).
+#
+# Translations below are best-effort: standard Syriac roots where they
+# apply (ܐܬܪܐ "site/land", ܫܠܡܘܬܐ "consent/peace", ܠܫܢܐ "language",
+# ܚܫܘܚ "necessary") and coinages for tech-specific concepts that have no
+# historical Aramaic equivalent (cookies, analytics, marketing). A native
+# Turoyo speaker should review before any user-facing deployment; the
+# Surayt-Bahro / Bahro Suryoyo literature produced for the Swedish
+# diaspora is a useful cross-reference.
+tru:
+  consent_kit:
+    banner:
+      title: "ܟܘܼܟܝܼܣ ܒܐܬܪܐ ܗܢܐ"
+      message: "ܟܳܐ ܚܳܫܚܺܝܢܰܢ ܒܟܘܼܟܝܼܣ ܠܡܫܡܫܘ ܐܬܪܐ ܗܢܐ. ܚܕ ܡܢܗܘܢ ܚܫܘܚ ܘܐܚܪܢܐ ܒܠܚܘܕ ܡܬܬܣܝܡ ܒܫܠܡܘܬܟ."
+      learn_more: "ܝܠܘܿܦ ܛܒ"
+      accept_all: "ܩܒܠ ܠܟܠ"
+      only_necessary: "ܒܠܚܘܕ ܚܫܘܚ̈ܐ"
+      customize: "ܙܘܕܐ ܓܒܝ̈ܐ"
+      privacy_policy: "ܛܟܣܐ ܕܫܬܝܩܘܬܐ"
+    preferences:
+      title: "ܕܝܠܝܢ ܕܟܘܼܟܝܼܣ"
+      intro: "ܓܒܝ ܠܫܪܒܬܐ ܕܟܘܼܟܝܼܣ ܕܫܠܡܬ ܥܠܝܗܝܢ. ܡܨܝܬ ܠܡܫܚܠܦܘ ܒܟܠ ܙܒܢ."
+      always_on: "ܠܥܠܡ ܚܫܘܚ"
+      allow: "ܫܠܡ"
+      save: "ܚܙܘܩ ܘܦܘܩ"
+      withdraw: "ܒܛܠ ܟܠ ܫܠܡܘܬܐ"
+      contacts: "ܡܚܒܪܢܘܬܐ:"
+      policy: "ܛܟܣܐ ܕܫܬܝܩܘܬܐ"
+      help: "ܥܘܕܪܢܐ"
+      storage_help: "ܓܘ̈ܒܝܟ ܒܕܝܠܘܓܐ ܗܢܐ ܡܫܬܚܙܩܝܢ ܒܟܘܼܟܝܼ ܕܫܡܗ %{cookie} ܠܙܒܢܐ ܕ %{days} ܝܘܡ̈ܐ."
+      your_choice: "ܓܘܒܝܟ: %{date}"
+    categories:
+      necessary: "ܚܫܘܚ ܫܪܝܪܐܝܬ"
+      functional: "ܘܙܝܦܝܐ"
+      analytics: "ܚܘܫܒܢܐ"
+      marketing: "ܫܘܩܐ"
+      social: "ܡܕܝܐ ܚܘܒܪܢܝܐ"
+    category_descriptions:
+      necessary: "ܚܫܘܚ ܠܫܘܡܠܝܐ ܕܐܬܪܐ. ܫܡܠ ܫܒܬܐ ܘܫܒܘܩܘܬܐ ܘܓܘܢܫܟ ܕܫܠܡܘܬܐ."
+      functional: "ܕܟܪ ܕܝܠܝܢ ܕܝܠܟ ܐܝܟ ܠܫܢܐ ܘܛܒܥܐ."
+      analytics: "ܡܥܕܪ ܠܢ ܠܡܕܥ ܐܝܟܢ ܒܥܘܛܐ ܚܫܚܝܢ ܠܐܬܪܐ."
+      marketing: "ܚܫܘܚ ܠܚܘܝܘ ܡܘܕܥܢܘܬܐ ܠܚܡܬܐ ܒܐܬܪܐ ܗܢܐ ܘܒܐܚܪܢܐ."
+      social: "ܡܫܡܠܐ ܠܫܘܡܠܝܐ ܕܡܕܝܐ ܚܘܒܪܢܝܐ."

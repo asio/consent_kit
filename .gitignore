@@ -1,0 +1,28 @@
+*.gem
+*.rbc
+.bundle/
+.config
+.yardoc
+Gemfile.lock
+InstalledFiles
+_yardoc/
+coverage/
+doc/
+pkg/
+spec/reports/
+test/tmp/
+test/version_tmp/
+tmp/
+
+# rspec failure tracking
+.rspec_status
+
+# byebug
+.byebug_history
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,34 @@
+it:
+  consent_kit:
+    banner:
+      title: "Cookie su questo sito"
+      message: "Usiamo i cookie per far funzionare questo sito. Alcuni sono necessari, altri sono opzionali e vengono impostati solo con il tuo consenso."
+      learn_more: "Scopri di più"
+      accept_all: "Accetta tutto"
+      only_necessary: "Solo necessari"
+      customize: "Altre opzioni"
+      privacy_policy: "Informativa sulla privacy"
+    preferences:
+      title: "Preferenze sui cookie"
+      intro: "Scegli quali categorie di cookie consentire. Puoi modificare questa scelta in qualsiasi momento."
+      always_on: "Sempre attivi"
+      allow: "Consenti"
+      save: "Salva ed esci"
+      withdraw: "Revoca tutti i consensi"
+      contacts: "Contatta:"
+      policy: "Informativa sulla privacy"
+      help: "Aiuto"
+      storage_help: "Le tue scelte in questa finestra vengono salvate in un cookie chiamato %{cookie} per una durata massima di %{days} giorni."
+      your_choice: "La tua scelta: %{date}"
+    categories:
+      necessary: "Strettamente necessari"
+      functional: "Funzionali"
+      analytics: "Analisi"
+      marketing: "Marketing"
+      social: "Social media"
+    category_descriptions:
+      necessary: "Necessari per il funzionamento del sito. Includono sessione, sicurezza e la tua scelta di consenso."
+      functional: "Ricorda le tue preferenze come lingua e tema."
+      analytics: "Ci aiuta a capire come i visitatori usano il sito."
+      marketing: "Usato per mostrare annunci pertinenti su questo e altri siti."
+      social: "Abilita contenuti incorporati dalle piattaforme di social media."

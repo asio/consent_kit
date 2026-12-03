@@ -1,0 +1,34 @@
+sv:
+  consent_kit:
+    banner:
+      title: "Cookies på den här webbplatsen"
+      message: "Vi använder cookies för att driva den här webbplatsen. Vissa är nödvändiga, andra är valfria och sätts bara med ditt samtycke."
+      learn_more: "Läs mer"
+      accept_all: "Acceptera alla"
+      only_necessary: "Endast nödvändiga"
+      customize: "Fler alternativ"
+      privacy_policy: "Integritetspolicy"
+    preferences:
+      title: "Cookieinställningar"
+      intro: "Välj vilka kategorier av cookies du tillåter. Du kan ändra detta när som helst."
+      always_on: "Alltid på"
+      allow: "Tillåt"
+      save: "Spara och avsluta"
+      withdraw: "Återkalla allt samtycke"
+      contacts: "Kontaktar:"
+      policy: "Integritetspolicy"
+      help: "Hjälp"
+      storage_help: "Dina val i den här dialogen sparas i en cookie som heter %{cookie} i upp till %{days} dagar."
+      your_choice: "Ditt val: %{date}"
+    categories:
+      necessary: "Strikt nödvändiga"
+      functional: "Funktionella"
+      analytics: "Analys"
+      marketing: "Marknadsföring"
+      social: "Sociala medier"
+    category_descriptions:
+      necessary: "Krävs för att webbplatsen ska fungera. Inkluderar session, säkerhet och ditt samtyckesval."
+      functional: "Kommer ihåg dina inställningar som språk och tema."
+      analytics: "Hjälper oss förstå hur besökare använder webbplatsen."
+      marketing: "Används för att visa relevanta annonser på den här och andra webbplatser."
+      social: "Aktiverar inbäddat innehåll från sociala medieplattformar."

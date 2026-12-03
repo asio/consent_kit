@@ -1,0 +1,34 @@
+en:
+  consent_kit:
+    banner:
+      title: "Cookies on this site"
+      message: "We use cookies to run this site. Some are required, others are optional and only set with your consent."
+      learn_more: "Learn more"
+      accept_all: "Accept all"
+      only_necessary: "Only necessary"
+      customize: "More options"
+      privacy_policy: "Privacy policy"
+    preferences:
+      title: "Cookie preferences"
+      intro: "Choose which categories of cookies you allow. You can change this at any time."
+      always_on: "Always on"
+      allow: "Allow"
+      save: "Save and exit"
+      withdraw: "Withdraw all consent"
+      contacts: "Contacts:"
+      policy: "Privacy policy"
+      help: "Help"
+      storage_help: "The choices you make in this dialog are saved in a cookie named %{cookie} for a maximum duration of %{days} days."
+      your_choice: "Your choice: %{date}"
+    categories:
+      necessary: "Strictly necessary"
+      functional: "Functional"
+      analytics: "Analytics"
+      marketing: "Marketing"
+      social: "Social media"
+    category_descriptions:
+      necessary: "Required for the site to work. Includes session, security, and your consent choice."
+      functional: "Remembers your preferences such as language and theme."
+      analytics: "Helps us understand how visitors use the site."
+      marketing: "Used to show relevant ads on this and other sites."
+      social: "Enables embedded content from social media platforms."

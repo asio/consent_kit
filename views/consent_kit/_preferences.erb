@@ -1,0 +1,91 @@
+<%# Preferences card, rendered inside the popover in _banner.erb %>
+<%#                                                                   %>
+<%# Per-category description text is collapsed into a `?` tooltip     %>
+<%# next to the legend (data-tip attribute, .consent-kit-help-trigger %>
+<%# class) — progressive disclosure keeps the list scannable.         %>
+<%#                                                                   %>
+<%# The bottom meta-info bar discloses the storage contract (cookie   %>
+<%# name + max age) and shows when the user last saved a choice.      %>
+<div class="consent-kit-preferences-card">
+  <button type="button" class="consent-kit-preferences-close" popovertarget="consent-preferences" popovertargetaction="hide" aria-label="<%= ::I18n.t('consent_kit.preferences.close', default: 'Close') %>">&times;</button>
+
+  <h2 id="consent-preferences-title" class="consent-kit-preferences-title">
+    <%= ::I18n.t('consent_kit.preferences.title', default: 'Cookie preferences') %>
+  </h2>
+  <p class="consent-kit-preferences-intro">
+    <%= ::I18n.t('consent_kit.preferences.intro',
+               default: 'Choose which categories of cookies you allow. You can change this at any time.') %>
+  </p>
+
+  <form action="/consent" method="post" class="consent-kit-preferences-form">
+    <%== csrf_tag('/consent') if respond_to?(:csrf_tag) %>
+    <input type="hidden" name="return_to" value="<%= @return_to || request.fullpath %>">
+
+    <% ConsentKit.categories.each do |cat| %>
+      <fieldset class="consent-kit-preferences-category">
+        <legend class="consent-kit-preferences-legend">
+          <%= ::I18n.t("consent_kit.categories.#{cat}", default: cat.to_s.capitalize) %>
+          <% desc = ::I18n.t("consent_kit.category_descriptions.#{cat}", default: '') %>
+          <% unless desc.empty? %>
+            <span class="consent-kit-help-trigger" data-tip="<%= desc %>" aria-label="<%= ::I18n.t('consent_kit.preferences.help', default: 'Help') %>" tabindex="0">?</span>
+          <% end %>
+        </legend>
+
+        <% if cat == :necessary %>
+          <input type="hidden" name="categories[]" value="necessary">
+          <label class="consent-kit-preferences-toggle">
+            <input type="checkbox" checked disabled>
+            <%= ::I18n.t('consent_kit.preferences.always_on', default: 'Always on') %>
+          </label>
+        <% else %>
+          <label class="consent-kit-preferences-toggle">
+            <input type="checkbox" name="categories[]" value="<%= cat %>" <%= 'checked' if consented?(cat) %>>
+            <%= ::I18n.t('consent_kit.preferences.allow', default: 'Allow') %>
+          </label>
+        <% end %>
+
+        <% services = ConsentKit.registry.by_category(cat) %>
+        <% if services.any? %>
+          <ul class="consent-kit-preferences-services">
+            <% services.each do |service| %>
+              <li>
+                <strong><%= service.name %></strong>
+                <% if service.purpose %>
+                  <%= service.purpose %>.
+                <% end %>
+                <% if service.contacts.any? %>
+                  <%= ::I18n.t('consent_kit.preferences.contacts', default: 'Contacts:') %>
+                  <%= service.contacts.join(', ') %>.
+                <% end %>
+                <% if service.privacy_policy %>
+                  <a href="<%= service.privacy_policy %>" target="_blank" rel="noopener">
+                    <%= ::I18n.t('consent_kit.preferences.policy', default: 'Privacy policy') %>
+                  </a>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </fieldset>
+    <% end %>
+
+    <div class="consent-kit-preferences-meta">
+      <span class="consent-kit-help-trigger"
+            data-tip="<%= ::I18n.t('consent_kit.preferences.storage_help',
+                                   default: 'The choices you make in this dialog are saved in a cookie named %{cookie} for a maximum duration of %{days} days.',
+                                   cookie: ConsentKit.configuration.consent_cookie_name,
+                                   days: (ConsentKit.configuration.consent_cookie_max_age / 86_400)) %>"
+            aria-label="<%= ::I18n.t('consent_kit.preferences.help', default: 'Help') %>"
+            tabindex="0">?</span>
+      <% if (ts = consent_recorded_at) %>
+        <span class="consent-kit-preferences-timestamp">
+          <%= ::I18n.t('consent_kit.preferences.your_choice',
+                       default: 'Your choice: %{date}',
+                       date: ts.to_date.iso8601) %>
+        </span>
+      <% end %>
+    </div>
+
+    <button type="submit" class="consent-kit-preferences-save"><%= ::I18n.t('consent_kit.preferences.save', default: 'Save and exit') %></button>
+  </form>
+</div>

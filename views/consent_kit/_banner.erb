@@ -1,0 +1,57 @@
+<%# Banner shown while no consent cookie is set, no JS needed, Esc does nothing on a non-modal dialog %>
+<%# Override by adding views/consent_kit/_banner.erb to the host app %>
+<% unless consent_recorded? %>
+<%# No aria-modal, the dialog is non-modal and the page behind is not inert %>
+<dialog open id="consent-banner" class="consent-kit-banner" aria-labelledby="consent-banner-title">
+  <div class="consent-kit-banner-box">
+    <h2 id="consent-banner-title" class="consent-kit-banner-title">
+      <%= ::I18n.t('consent_kit.banner.title', default: 'Cookies on this site') %>
+    </h2>
+    <div class="consent-kit-banner-body">
+      <%= ::I18n.t('consent_kit.banner.message',
+                 default: 'We use cookies to run this site. Some are required, others are optional and only set with your consent.') %>
+    </div>
+
+    <div class="consent-kit-banner-primary-actions">
+      <%# autofocus puts keyboard users in the banner on load, it sits last in body %>
+      <button type="submit" form="consent-kit-only-necessary-form" class="consent-kit-banner-btn consent-kit-banner-btn--reject" autofocus>
+        <%= ::I18n.t('consent_kit.banner.only_necessary', default: 'Only necessary') %>
+      </button>
+      <button type="submit" form="consent-kit-accept-all-form" class="consent-kit-banner-btn consent-kit-banner-btn--accept">
+        <%= ::I18n.t('consent_kit.banner.accept_all', default: 'Accept all') %>
+      </button>
+    </div>
+
+    <div class="consent-kit-banner-secondary-actions">
+      <button type="button" popovertarget="consent-preferences" class="consent-kit-banner-link">
+        <%= ::I18n.t('consent_kit.banner.customize', default: 'Customize') %>
+      </button>
+      <% privacy_path = ConsentKit.configuration.privacy_policy_path %>
+      <% if privacy_path %>
+        <a href="<%= privacy_path %>" class="consent-kit-banner-link">
+          <%= ::I18n.t('consent_kit.banner.privacy_policy', default: 'Privacy policy') %>
+        </a>
+      <% end %>
+    </div>
+  </div>
+</dialog>
+
+<%# Forms kept outside the dialog, a dialog with method="post" form children behaves oddly across browsers %>
+<form id="consent-kit-only-necessary-form" action="/consent" method="post" hidden>
+  <%== csrf_tag('/consent') if respond_to?(:csrf_tag) %>
+  <input type="hidden" name="return_to" value="<%= request.fullpath %>">
+  <input type="hidden" name="categories[]" value="necessary">
+</form>
+<form id="consent-kit-accept-all-form" action="/consent" method="post" hidden>
+  <%== csrf_tag('/consent') if respond_to?(:csrf_tag) %>
+  <input type="hidden" name="return_to" value="<%= request.fullpath %>">
+  <% ConsentKit.categories.each do |cat| %>
+    <input type="hidden" name="categories[]" value="<%= cat %>">
+  <% end %>
+</form>
+<% end %>
+
+<%# Preferences popover, always rendered so a footer button with popovertarget="consent-preferences" can open it %>
+<div id="consent-preferences" popover class="consent-kit-preferences-dialog" role="dialog" aria-labelledby="consent-preferences-title">
+  <%== render('consent_kit/_preferences') %>
+</div>
